@@ -1,0 +1,171 @@
+[gd_scene format=3 uid="uid://07eyhns4s5yo"]
+
+[ext_resource type="Script" uid="uid://d1jyxmod0rvgv" path="res://ella.gd" id="1_ssdac"]
+[ext_resource type="Texture2D" uid="uid://s0mkrm7ihpbi" path="res://ellastand.png" id="1_t277q"]
+[ext_resource type="Shader" uid="uid://c13wd51qpy8xm" path="res://green.gdshader" id="3_ssdac"]
+[ext_resource type="Script" uid="uid://ccwco5k448k1u" path="res://goalplayer.gd" id="4_w643a"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ssdac"]
+radius = 163.0
+height = 1156.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_atwmd"]
+radius = 25.0
+height = 50.0
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ssdac"]
+friction = 0.1
+rough = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t277q"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_atwmd"]
+size = Vector3(20, 20, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w643a"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w643a"]
+shader = ExtResource("3_ssdac")
+
+[sub_resource type="BoxMesh" id="BoxMesh_w643a"]
+size = Vector3(2, 1000, 1)
+
+[node name="Node2D" type="Node2D" unique_id=1080470966]
+
+[node name="Ella" type="RigidBody2D" parent="." unique_id=1403774834]
+position = Vector2(204, 418)
+mass = 58.0
+lock_rotation = true
+script = ExtResource("1_ssdac")
+metadata/hunger = 0.0
+metadata/pain = 0.0
+metadata/tiredness = 0.0
+metadata/sickness = 0.0
+metadata/mysterious = 0.0
+metadata/life = 33447.0
+
+[node name="mousearea" type="Area2D" parent="Ella" unique_id=1694916300]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ella/mousearea" unique_id=434610082]
+scale = Vector2(0.1, 0.1)
+shape = SubResource("CapsuleShape2D_ssdac")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Ella" unique_id=1399960502]
+visible = false
+scale = Vector2(0.1, 0.1)
+mesh = SubResource("SphereMesh_atwmd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ella" unique_id=1682673149]
+position = Vector2(-1, 0)
+scale = Vector2(0.1, 0.1)
+shape = SubResource("CapsuleShape2D_ssdac")
+
+[node name="Sprite2D" type="Sprite2D" parent="Ella" unique_id=779375342]
+position = Vector2(0.99999994, 0)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_t277q")
+
+[node name="nt" type="Label" parent="Ella" unique_id=69894446]
+offset_left = -15.0
+offset_top = -85.0
+offset_right = 49.0
+offset_bottom = -62.0
+text = "Ella"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1771471964]
+position = Vector2(284, 550)
+scale = Vector2(24.845, 1.755)
+physics_material_override = SubResource("PhysicsMaterial_ssdac")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=336928698]
+shape = SubResource("RectangleShape2D_t277q")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="StaticBody2D" unique_id=698163963]
+mesh = SubResource("BoxMesh_atwmd")
+
+[node name="ground" type="Area2D" parent="StaticBody2D" unique_id=1302422047]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/ground" unique_id=1205257629]
+position = Vector2(-0.040249825, 0)
+shape = SubResource("RectangleShape2D_w643a")
+
+[node name="StaticBody2D5" type="StaticBody2D" parent="." unique_id=582828754]
+position = Vector2(841, 548)
+scale = Vector2(24.845, 1.755)
+physics_material_override = SubResource("PhysicsMaterial_ssdac")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D5" unique_id=194038798]
+shape = SubResource("RectangleShape2D_t277q")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="StaticBody2D5" unique_id=1106901327]
+mesh = SubResource("BoxMesh_atwmd")
+
+[node name="ground" type="Area2D" parent="StaticBody2D5" unique_id=1232901189]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D5/ground" unique_id=2124229917]
+shape = SubResource("RectangleShape2D_t277q")
+
+[node name="StaticBody2D6" type="StaticBody2D" parent="." unique_id=1632887662]
+position = Vector2(534, 544)
+rotation = -0.46728194
+scale = Vector2(24.845, 1.755)
+physics_material_override = SubResource("PhysicsMaterial_ssdac")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D6" unique_id=1113760139]
+shape = SubResource("RectangleShape2D_t277q")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="StaticBody2D6" unique_id=2101834076]
+mesh = SubResource("BoxMesh_atwmd")
+
+[node name="ground" type="Area2D" parent="StaticBody2D6" unique_id=1814558819]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D6/ground" unique_id=1689825666]
+shape = SubResource("RectangleShape2D_t277q")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=1009705528]
+position = Vector2(53, 470)
+scale = Vector2(2, 2)
+physics_material_override = SubResource("PhysicsMaterial_ssdac")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=712163600]
+shape = SubResource("RectangleShape2D_t277q")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="StaticBody2D3" unique_id=1624520310]
+mesh = SubResource("BoxMesh_atwmd")
+
+[node name="ground" type="Area2D" parent="StaticBody2D3" unique_id=980638600]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3/ground" unique_id=2025131831]
+shape = SubResource("RectangleShape2D_t277q")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="." unique_id=1706439496]
+position = Vector2(776, 334)
+scale = Vector2(2, 2)
+physics_material_override = SubResource("PhysicsMaterial_ssdac")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4" unique_id=1043562103]
+shape = SubResource("RectangleShape2D_t277q")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="StaticBody2D4" unique_id=1648194324]
+mesh = SubResource("BoxMesh_atwmd")
+
+[node name="ground" type="Area2D" parent="StaticBody2D4" unique_id=8649075]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4/ground" unique_id=689475380]
+shape = SubResource("RectangleShape2D_t277q")
+
+[node name="Label3" type="Label" parent="." unique_id=696537393]
+offset_left = 527.0
+offset_top = 366.0
+offset_right = 725.0
+offset_bottom = 389.0
+text = "Walk Test Scene"
+
+[node name="goal" type="MeshInstance2D" parent="." unique_id=673232032]
+material = SubResource("ShaderMaterial_w643a")
+position = Vector2(135, 201)
+mesh = SubResource("BoxMesh_w643a")
+script = ExtResource("4_w643a")
+
+[connection signal="area_entered" from="Ella/mousearea" to="Ella" method="_on_mousearea_area_entered"]
+[connection signal="area_exited" from="Ella/mousearea" to="Ella" method="_on_mousearea_area_exited"]

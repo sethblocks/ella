@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://d3fraflb5rsgi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hlgd2"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_r7k8d"]
+size = Vector3(20, 20, 0)
+
+[node name="vision_obj" type="Area2D" unique_id=24960465]
+metadata/effect_name = "hurt"
+metadata/intensity = 20.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1761007080]
+shape = SubResource("RectangleShape2D_hlgd2")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1462518411]
+mesh = SubResource("BoxMesh_r7k8d")
